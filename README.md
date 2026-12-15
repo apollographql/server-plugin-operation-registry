@@ -1,5 +1,15 @@
 # Operation Registry Plugin
 
+> [!CAUTION]
+> **This plugin and the legacy operation registry are deprecated. They reach end-of-life on March 31, 2027.**
+>
+> - Starting February 16, 2027, you will no longer be able to register operations: the `apollo client:push` command will fail. If you deploy a client without registering its operations, your server may reject them.
+> - Starting March 31, 2027, this plugin will no longer be able to fetch your graph's operation manifest. A server that starts after this date will reject every operation if `forbidUnregisteredOperations` is enabled.
+>
+> Apollo may make these changes later than the dates listed. For more information, see the [end-of-life FAQ](https://support.apollographql.com/space/ETKB/3189899440/Legacy+Operation+Registry%3A+End-of-Life+FAQ).
+>
+> Before then, either migrate to [GraphOS Router with persisted queries safelisting](https://www.apollographql.com/docs/graphos/platform/security/persisted-queries), or remove this plugin from your server.
+
 The operation registry plugin is the interface into the Apollo Platform's **operation registry** and enables operation **safelisting**, which allows selective execution based on the operation. Safelisting eliminates the risk of unexpected operations that could cause downtime from being run against a graph.
 
 In order to enable safelisting, follow the [step by step guide in the Apollo docs](https://www.apollographql.com/docs/studio/operation-registry/). These steps describe how to extract and upload operations defined within client applications to [Apollo Studio](https://studio.apollographql.com) using the Apollo CLI. Once operations have been registered, this plugin for Apollo Server fetches the manifest of these operations from [Apollo Studio](https://studio.apollographql.com) and forbids the execution of any operations that are not in that manifest.
